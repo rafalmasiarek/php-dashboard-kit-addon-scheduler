@@ -228,7 +228,9 @@ SchedulerAddon::register($dashboard->getApp(), $dashboard->getContainer(), [
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\CompositeMonitoring` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/CompositeMonitoring.php#L17)
 
-Delegates monitoring events to multiple MonitoringInterface implementations. Used internally by SchedulerAddon to chain SystemLogMonitoring with any user-supplied MonitoringInterface binding, so both receive every lifecycle event. Each delegate's exceptions are suppressed individually so one failing monitor cannot prevent others from being called.
+Delegates monitoring events to multiple MonitoringInterface implementations.
+
+Used internally by SchedulerAddon to chain SystemLogMonitoring with any user-supplied MonitoringInterface binding, so both receive every lifecycle event. Each delegate's exceptions are suppressed individually so one failing monitor cannot prevent others from being called.
 
 implements [`MonitoringInterface`](#monitoringinterface)
 
@@ -333,7 +335,9 @@ extends `\RuntimeException`
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\FileStateStore` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/FileStateStore.php#L14)
 
-File-based implementation of SchedulerStateStore. Each key is stored as a separate file in the given directory.
+File-based implementation of SchedulerStateStore.
+
+Each key is stored as a separate file in the given directory.
 
 implements [`SchedulerStateStore`](#schedulerstatestore)
 
@@ -429,7 +433,9 @@ Delete a value by key.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Http\JobHandler` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Http/JobHandler.php#L24)
 
-GET /cron/job — internal endpoint (queue token required). Executes one task step from a queue created by RunHandler. After execution either: - 303-redirects to the next part of the same task (multi-part), - 303-redirects to the next pending task in the queue, - returns 200 with "Cron queue completed." when all tasks are done.
+GET /cron/job — internal endpoint (queue token required).
+
+Executes one task step from a queue created by RunHandler. After execution either: - 303-redirects to the next part of the same task (multi-part), - 303-redirects to the next pending task in the queue, - returns 200 with "Cron queue completed." when all tasks are done.
 
 **Depends on:** [`Scheduler`](#scheduler), `ClockInterface`, [`QueueManager`](#queuemanager)
 
@@ -491,7 +497,9 @@ Handle a single job step from a queue.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Http\JsonResponder` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Http/JsonResponder.php#L17)
 
-Minimal JSON response builder for scheduler HTTP endpoints. Wraps responses in the same envelope as api.masiarek.pl's JsonHandler so that the output is structurally compatible when migrating.
+Minimal JSON response builder for scheduler HTTP endpoints.
+
+Wraps responses in the same envelope as api.masiarek.pl's JsonHandler so that the output is structurally compatible when migrating.
 
 **Package:** `rafalmasiarek\DashboardKitScheduler`
 
@@ -552,7 +560,9 @@ Write an error JSON response.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Http\QueueManager` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Http/QueueManager.php#L18)
 
-Manages cron queue files used by the queue+redirect anti-timeout mechanism. Each queue is a JSON file in the cron_queues directory. All mutations are serialized via an advisory flock on a "<id>.json.lock" file, matching the convention used by QueuePayload.
+Manages cron queue files used by the queue+redirect anti-timeout mechanism.
+
+Each queue is a JSON file in the cron_queues directory. All mutations are serialized via an advisory flock on a "<id>.json.lock" file, matching the convention used by QueuePayload.
 
 **Package:** `rafalmasiarek\DashboardKitScheduler`
 
@@ -804,7 +814,11 @@ Export pass-through params into $_SERVER as CRON_JOB_* variables.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Http\RunHandler` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Http/RunHandler.php#L25)
 
-GET /cron — authenticated endpoint (SCHEDULER_TOKEN or Bearer). Without ?task=: discovers due tasks, creates a queue and 303-redirects to /cron/job. With ?task=<id>: runs a single task directly; if the task signals multi-part continuation (next_part != null in result) or queue-init mode (queue_init=true), creates a queue and 303-redirects to /cron/job. Pass-through: all query params except queue/qt/index/part are forwarded to all /cron/job calls.
+GET /cron — authenticated endpoint (SCHEDULER_TOKEN or Bearer).
+
+Without ?task=: discovers due tasks, creates a queue and 303-redirects to /cron/job. With ?task=<id>: runs a single task directly; if the task signals multi-part continuation (next_part != null in result) or queue-init mode (queue_init=true), creates a queue and 303-redirects to /cron/job.
+
+Pass-through: all query params except queue/qt/index/part are forwarded to all /cron/job calls.
 
 **Depends on:** [`Scheduler`](#scheduler), `ClockInterface`, [`QueueManager`](#queuemanager)
 
@@ -992,7 +1006,9 @@ Read a boolean-ish query parameter.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Http\StatusHandler` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Http/StatusHandler.php#L19)
 
-GET /cron/status — public endpoint. Lists all registered tasks with their cron expression, last_run_at and is_due flag.
+GET /cron/status — public endpoint.
+
+Lists all registered tasks with their cron expression, last_run_at and is_due flag.
 
 **Depends on:** [`Scheduler`](#scheduler), `ClockInterface`
 
@@ -1052,7 +1068,11 @@ Handle the status request.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Lock\ProcessFileLock` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Lock/ProcessFileLock.php#L21)
 
-Single-file process lock using flock(LOCK_EX|LOCK_NB). Writes JSON metadata (pid + started_at) into the lock file for diagnostics. Registers a shutdown handler and optional PCNTL signal handlers to release the lock on normal exit, SIGTERM, SIGINT and SIGHUP. SIGKILL (kill -9) cannot be handled; the lock file may remain on disk in that case. The advisory lock itself is released by the OS when the process dies.
+Single-file process lock using flock(LOCK_EX|LOCK_NB).
+
+Writes JSON metadata (pid + started_at) into the lock file for diagnostics. Registers a shutdown handler and optional PCNTL signal handlers to release the lock on normal exit, SIGTERM, SIGINT and SIGHUP.
+
+SIGKILL (kill -9) cannot be handled; the lock file may remain on disk in that case. The advisory lock itself is released by the OS when the process dies.
 
 **Depends on:** `ClockInterface`
 
@@ -1176,7 +1196,11 @@ Register shutdown and optional PCNTL signal handlers.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Middleware\FileLockMiddleware` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Middleware/FileLockMiddleware.php#L22)
 
-Per-task file-lock middleware preventing concurrent execution. Lock file path: <locksDir>/<sanitized-task-name>.lock Guarantees lock release on normal exit and SIGTERM/SIGINT/SIGHUP when the pcntl extension is available. SIGKILL cannot be handled.
+Per-task file-lock middleware preventing concurrent execution.
+
+Lock file path: <locksDir>/<sanitized-task-name>.lock
+
+Guarantees lock release on normal exit and SIGTERM/SIGINT/SIGHUP when the pcntl extension is available. SIGKILL cannot be handled.
 
 implements [`TaskMiddlewareInterface`](#taskmiddlewareinterface)
 
@@ -1269,7 +1293,9 @@ Sanitize task name to a safe filename component.
 
 *interface* — `rafalmasiarek\DashboardKitScheduler\MonitoringInterface` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/MonitoringInterface.php#L15)
 
-Monitoring hooks for Scheduler. Implementations may send pings to HealthChecks.io, store metrics, etc. All methods MUST swallow their own exceptions so monitoring never breaks scheduling.
+Monitoring hooks for Scheduler.
+
+Implementations may send pings to HealthChecks.io, store metrics, etc. All methods MUST swallow their own exceptions so monitoring never breaks scheduling.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -1344,7 +1370,9 @@ Called after a failed task run.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\NoopMonitoring` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/NoopMonitoring.php#L14)
 
-Default no-op monitoring implementation. Safe to use in all environments where monitoring is not configured.
+Default no-op monitoring implementation.
+
+Safe to use in all environments where monitoring is not configured.
 
 implements [`MonitoringInterface`](#monitoringinterface)
 
@@ -1421,7 +1449,9 @@ Called after a failed task run.
 
 *abstract class* — `rafalmasiarek\DashboardKitScheduler\Output\AbstractOutputPolicy` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Output/AbstractOutputPolicy.php#L15)
 
-Base implementation for task result output policies. Always includes "final" (the last run's own result); includes "steps" (one entry per run record) only when the "verbose" option is enabled.
+Base implementation for task result output policies.
+
+Always includes "final" (the last run's own result); includes "steps" (one entry per run record) only when the "verbose" option is enabled.
 
 implements [`OutputPolicyInterface`](#outputpolicyinterface)
 
@@ -1509,7 +1539,9 @@ Extract the "final" value from the last run record.
 protected function isEnabled(array $options, string $key): bool
 ```
 
-Read a boolean-ish output option. Accepts native booleans, non-zero ints, and the strings "1"/"true"/"yes"/"on".
+Read a boolean-ish output option.
+
+Accepts native booleans, non-zero ints, and the strings "1"/"true"/"yes"/"on".
 
 | Param | Type | Description |
 |---|---|---|
@@ -1613,7 +1645,9 @@ Build the normalized payload for a single run record.
 
 *interface* — `rafalmasiarek\DashboardKitScheduler\Output\OutputPolicyInterface` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Output/OutputPolicyInterface.php#L15)
 
-Builds a normalized result payload from one or more scheduler run records. A policy decides which sections belong in "result" based on output options (currently just "verbose", read from the request's passthrough query).
+Builds a normalized result payload from one or more scheduler run records.
+
+A policy decides which sections belong in "result" based on output options (currently just "verbose", read from the request's passthrough query).
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -1646,7 +1680,9 @@ Build the normalized result payload for a task.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Output\OutputPolicyResolver` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Output/OutputPolicyResolver.php#L15)
 
-Resolves the output policy for a given task name. Falls back to DefaultOutputPolicy for any task without a registered task-specific policy.
+Resolves the output policy for a given task name.
+
+Falls back to DefaultOutputPolicy for any task without a registered task-specific policy.
 
 | Property | Type | Visibility | Description |
 |---|---|---|---|
@@ -1702,7 +1738,9 @@ Resolve the output policy instance for a task.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\PdoStateStore` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/PdoStateStore.php#L20)
 
-PDO-based implementation of SchedulerStateStore. Works with SQLite, MySQL and PostgreSQL. Table schema is created automatically on construction. Logs schema.created to the provided logger the first time the table is created.
+PDO-based implementation of SchedulerStateStore.
+
+Works with SQLite, MySQL and PostgreSQL. Table schema is created automatically on construction. Logs schema.created to the provided logger the first time the table is created.
 
 implements [`SchedulerStateStore`](#schedulerstatestore)
 
@@ -1813,7 +1851,9 @@ Delete a value by key.
 public function initSchema(): void
 ```
 
-Create the state table if it does not exist. Logs schema.created at info level the first time the table is actually created.
+Create the state table if it does not exist.
+
+Logs schema.created at info level the first time the table is actually created.
 
 </details>
 
@@ -1838,7 +1878,9 @@ Check whether the state table exists by attempting a lightweight query.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\QueuePayload` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/QueuePayload.php#L16)
 
-Per-queue key-value storage persisted inside the queue state JSON file. In direct mode (no queue_state_path), it falls back to in-memory storage and never throws. In queue mode, coordinates writes via a "<path>.lock" file using the same convention as the queue runner.
+Per-queue key-value storage persisted inside the queue state JSON file.
+
+In direct mode (no queue_state_path), it falls back to in-memory storage and never throws. In queue mode, coordinates writes via a "<path>.lock" file using the same convention as the queue runner.
 
 | Property | Type | Visibility | Description |
 |---|---|---|---|
@@ -1887,7 +1929,11 @@ public function __construct(?string $queueStatePath)
 public static function fromContext(array $context): self
 ```
 
-Create payload accessor from scheduler context array. Accepts common context shapes: - flat:   ['queue_state_path' => '...'] - nested: ['context' => ['queue_state_path' => '...']] - nested: ['data' => ['queue_state_path' => '...']] Returns in-memory instance when path is missing.
+Create payload accessor from scheduler context array.
+
+Accepts common context shapes: - flat:   ['queue_state_path' => '...'] - nested: ['context' => ['queue_state_path' => '...']] - nested: ['data' => ['queue_state_path' => '...']]
+
+Returns in-memory instance when path is missing.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2072,7 +2118,9 @@ Extract the payload sub-array from a queue state array.
 
 *class* — `rafalmasiarek\DashboardKitScheduler\Scheduler` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Scheduler.php#L24)
 
-In-process cron-expression task scheduler. - Stores last-run timestamps via a pluggable SchedulerStateStore. - Prevents duplicate executions within the same minute. - Supports catch-up of missed runs via dragonmantank/cron-expression. - Tasks can carry a per-task middleware pipeline (e.g. file locks). - Tasks are indexed by name; registration is idempotent within a request.
+In-process cron-expression task scheduler.
+
+- Stores last-run timestamps via a pluggable SchedulerStateStore. - Prevents duplicate executions within the same minute. - Supports catch-up of missed runs via dragonmantank/cron-expression. - Tasks can carry a per-task middleware pipeline (e.g. file locks). - Tasks are indexed by name; registration is idempotent within a request.
 
 **Depends on:** [`SchedulerStateStore`](#schedulerstatestore), [`MonitoringInterface`](#monitoringinterface), `ClockInterface`
 
@@ -2122,7 +2170,9 @@ In-process cron-expression task scheduler. - Stores last-run timestamps via a pl
 public function __construct(?SchedulerStateStore $store, ?string $runtimeDir, mixed $timezone, ?MonitoringInterface $monitoring, ?ClockInterface $clock, ?string $locksDir, bool $defaultNoOverlap)
 ```
 
-Create a new Scheduler instance. When $store is null, a FileStateStore is created using $runtimeDir (or the SCHEDULER_STATE_DIR environment variable, falling back to "<package-dir>/../storage").
+Create a new Scheduler instance.
+
+When $store is null, a FileStateStore is created using $runtimeDir (or the SCHEDULER_STATE_DIR environment variable, falling back to "<package-dir>/../storage").
 
 | Param | Type | Description |
 |---|---|---|
@@ -2185,7 +2235,9 @@ Build a QueuePayload accessor from a context array.
 public function add(string $expression, callable $callback, string $name, array $optBase, bool $allowConcurrent): void
 ```
 
-Register a task. A FileLockMiddleware is prepended automatically when $defaultNoOverlap is true and $allowConcurrent is false.
+Register a task.
+
+A FileLockMiddleware is prepended automatically when $defaultNoOverlap is true and $allowConcurrent is false.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2208,7 +2260,9 @@ Register a task. A FileLockMiddleware is prepended automatically when $defaultNo
 public function addWithMiddlewares(string $expression, callable $callback, string $name, array $middlewares, array $optBase, bool $allowConcurrent): void
 ```
 
-Register a task with an explicit middleware list. When $defaultNoOverlap is true and $allowConcurrent is false, a FileLockMiddleware is prepended before the provided list.
+Register a task with an explicit middleware list.
+
+When $defaultNoOverlap is true and $allowConcurrent is false, a FileLockMiddleware is prepended before the provided list.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2308,7 +2362,9 @@ Run all due tasks and return names of successfully executed tasks.
 public function runTask(string $name, bool $force, ?array $context): array
 ```
 
-Execute a single task run. When $force is false the task runs only if due (or allowed step execution via context). last_started_at is stamped early to reduce minute-later re-trigger attempts.
+Execute a single task run.
+
+When $force is false the task runs only if due (or allowed step execution via context). last_started_at is stamped early to reduce minute-later re-trigger attempts.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2331,7 +2387,11 @@ Execute a single task run. When $force is false the task runs only if due (or al
 private function isDueOrMissed(string $name, \DateTimeInterface $now): bool
 ```
 
-Decide whether a task is due or has a missed run at $now. Concurrency policy: - allow_concurrent: schedule solely from last_run. - non-overlapping: use last_started_at as in-progress anchor when fresh. Stale run detection: started_at older than max_runtime_sec (default 3600) is ignored.
+Decide whether a task is due or has a missed run at $now.
+
+Concurrency policy: - allow_concurrent: schedule solely from last_run. - non-overlapping: use last_started_at as in-progress anchor when fresh.
+
+Stale run detection: started_at older than max_runtime_sec (default 3600) is ignored.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2396,7 +2456,9 @@ Stamp last_started_at to mark task as in-progress.
 private function clearStartedAt(string $name): void
 ```
 
-Clear last_started_at after task completion. Uses "0" sentinel for stores that do not support key deletion.
+Clear last_started_at after task completion.
+
+Uses "0" sentinel for stores that do not support key deletion.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2530,7 +2592,9 @@ Execute task callback through the registered middleware pipeline.
 private function invokeCallbackCompat(callable $cb, TaskContext $context): mixed
 ```
 
-Invoke callback with backward-compatible signature support. Supports callable(TaskContext) and callable().
+Invoke callback with backward-compatible signature support.
+
+Supports callable(TaskContext) and callable().
 
 | Param | Type | Description |
 |---|---|---|
@@ -2552,7 +2616,9 @@ Invoke callback with backward-compatible signature support. Supports callable(Ta
 private function buildRuntimeOptions(array $base, array $ctx): array
 ```
 
-Build final runtime options from base config and request context. Rules: - Start from task base options (registered with add()). - Apply overrides from context (GET params / queue passthrough). - Context wins when value !== null and !== ''. - Internal scheduler/queue keys are stripped. - Scalars are coerced to base option types (bool/int/float).
+Build final runtime options from base config and request context.
+
+Rules: - Start from task base options (registered with add()). - Apply overrides from context (GET params / queue passthrough). - Context wins when value !== null and !== ''. - Internal scheduler/queue keys are stripped. - Scalars are coerced to base option types (bool/int/float).
 
 | Param | Type | Description |
 |---|---|---|
@@ -2652,7 +2718,11 @@ Register the scheduler addon.
 private static function loadSystemTasks(Scheduler $scheduler, array $appConfig, ContainerInterface $container, ClockInterface $clock, ?LoggerInterface $logger): void
 ```
 
-Register system-level tasks defined in app.config['cron']. Each task's global ID is: system.<task-id> Config format: 'cron' => [ 'my-task' => [ 'cron'    => '0 3 * * *', 'handler' => static function (): void { ... }, 'enabled' => true,  // optional, default true ], ],
+Register system-level tasks defined in app.config['cron'].
+
+Each task's global ID is: system.<task-id>
+
+Config format: 'cron' => [ 'my-task' => [ 'cron'    => '0 3 * * *', 'handler' => static function (): void { ... }, 'enabled' => true,  // optional, default true ], ],
 
 | Param | Type | Description |
 |---|---|---|
@@ -2675,7 +2745,9 @@ Register system-level tasks defined in app.config['cron']. Each task's global ID
 private static function loadTasks(Scheduler $scheduler, ModuleRegistry $registry, ContainerInterface $container, ClockInterface $clock, ?LoggerInterface $logger): void
 ```
 
-Discover and register tasks from all modules that define a 'schedule' key. Each task's global ID is: <module-slug>.<task-id>
+Discover and register tasks from all modules that define a 'schedule' key.
+
+Each task's global ID is: <module-slug>.<task-id>
 
 | Param | Type | Description |
 |---|---|---|
@@ -2799,7 +2871,11 @@ Delete a value by key.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Schema\SchedulerSchemaProvider` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Schema/SchedulerSchemaProvider.php#L19)
 
-Provides the scheduler state table schema to AuthKit's createSchema() mechanism. Usage in SchedulerAddon::register(): $auth->createSchema(new SchedulerSchemaProvider()); The SQL statements are idempotent (CREATE TABLE IF NOT EXISTS).
+Provides the scheduler state table schema to AuthKit's createSchema() mechanism.
+
+Usage in SchedulerAddon::register(): $auth->createSchema(new SchedulerSchemaProvider());
+
+The SQL statements are idempotent (CREATE TABLE IF NOT EXISTS).
 
 implements `SchemaProviderInterface`
 
@@ -2834,7 +2910,11 @@ Return idempotent SQL statements for the given DB driver.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\SystemLogMonitoring` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/SystemLogMonitoring.php#L23)
 
-Logs task execution lifecycle events to a PSR-3 logger (typically logger.system). Auto-wired by SchedulerAddon when logger.system is available in the DI container and no explicit MonitoringInterface binding exists. Emitted events: task.start  — info    — emitted right before a task begins execution task.ok     — info    — emitted after successful completion task.locked — warning — emitted when concurrent execution was blocked by FileLockMiddleware task.fail   — error   — emitted when the task threw an unhandled exception
+Logs task execution lifecycle events to a PSR-3 logger (typically logger.system).
+
+Auto-wired by SchedulerAddon when logger.system is available in the DI container and no explicit MonitoringInterface binding exists.
+
+Emitted events: task.start  — info    — emitted right before a task begins execution task.ok     — info    — emitted after successful completion task.locked — warning — emitted when concurrent execution was blocked by FileLockMiddleware task.fail   — error   — emitted when the task threw an unhandled exception
 
 implements [`MonitoringInterface`](#monitoringinterface)
 
@@ -2931,7 +3011,9 @@ Called after a failed task run.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Task\Builtin\CallableTaskFactory` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Task/Builtin/CallableTaskFactory.php#L20)
 
-Action: callable Invokes an arbitrary PHP callable (closure, "Class@method", "Class::method"). Target is read from $options['handler'] at runtime.
+Action: callable
+
+Invokes an arbitrary PHP callable (closure, "Class@method", "Class::method"). Target is read from $options['handler'] at runtime.
 
 implements [`TaskFactoryInterface`](#taskfactoryinterface)
 
@@ -2978,7 +3060,9 @@ Build a task callback.
 private static function resolveCallable(mixed $target): ?callable
 ```
 
-Resolve a callable from a mixed target value. Supports: Closure, "Class@method", "Class::method", or any PHP callable.
+Resolve a callable from a mixed target value.
+
+Supports: Closure, "Class@method", "Class::method", or any PHP callable.
 
 | Param | Type | Description |
 |---|---|---|
@@ -2999,7 +3083,9 @@ Resolve a callable from a mixed target value. Supports: Closure, "Class@method",
 private function invokeCallableCompat(callable $cb, TaskContext $context, ContainerInterface $container): mixed
 ```
 
-Invoke callable preserving the Scheduler compatibility contract. Passes TaskContext + ContainerInterface when the callable accepts >= 2 parameters, TaskContext only when it accepts 1, or no args when it accepts 0.
+Invoke callable preserving the Scheduler compatibility contract.
+
+Passes TaskContext + ContainerInterface when the callable accepts >= 2 parameters, TaskContext only when it accepts 1, or no args when it accepts 0.
 
 | Param | Type | Description |
 |---|---|---|
@@ -3015,7 +3101,11 @@ Invoke callable preserving the Scheduler compatibility contract. Passes TaskCont
 
 *interface* — `rafalmasiarek\DashboardKitScheduler\Task\TaskFactoryInterface` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Task/TaskFactoryInterface.php#L22)
 
-Builds a task callback from a task definition. The returned callable is compatible with Scheduler callback invocation rules: - It may accept a single TaskContext parameter. - It may accept no parameters (legacy compatibility). Factories must not concern themselves with scheduler internals (locking, due logic, state). Their responsibility is translating config/options into executable task logic.
+Builds a task callback from a task definition.
+
+The returned callable is compatible with Scheduler callback invocation rules: - It may accept a single TaskContext parameter. - It may accept no parameters (legacy compatibility).
+
+Factories must not concern themselves with scheduler internals (locking, due logic, state). Their responsibility is translating config/options into executable task logic.
 
 **Package:** `rafalmasiarek\DashboardKitScheduler`
 
@@ -3051,7 +3141,9 @@ Build a task callback.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\Task\TaskRegistry` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/Task/TaskRegistry.php#L15)
 
-Action-to-factory registry. Maps action name strings (from module schedule definitions) to TaskFactoryInterface implementations. Used by SchedulerAddon to resolve the right factory per task.
+Action-to-factory registry.
+
+Maps action name strings (from module schedule definitions) to TaskFactoryInterface implementations. Used by SchedulerAddon to resolve the right factory per task.
 
 **Package:** `rafalmasiarek\DashboardKitScheduler`
 
@@ -3109,7 +3201,9 @@ Resolve the factory for an action name.
 
 *final class* — `rafalmasiarek\DashboardKitScheduler\TaskContext` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/TaskContext.php#L22)
 
-Object wrapper passed into task callbacks. Provides named, typed access to task runtime data: - $context->taskName  — registered task name - $context->data      — raw context array from the queue/HTTP request - $context->opt       — final merged options (single source of truth) - $context->state     — scheduler state store (last_run, etc.) - $context->payload   — per-queue payload (persisted when queue_state_path present) - $context->clock     — shared clock instance
+Object wrapper passed into task callbacks.
+
+Provides named, typed access to task runtime data: - $context->taskName  — registered task name - $context->data      — raw context array from the queue/HTTP request - $context->opt       — final merged options (single source of truth) - $context->state     — scheduler state store (last_run, etc.) - $context->payload   — per-queue payload (persisted when queue_state_path present) - $context->clock     — shared clock instance
 
 **Depends on:** [`SchedulerStateStore`](#schedulerstatestore), [`QueuePayload`](#queuepayload), `ClockInterface`
 
@@ -3183,7 +3277,9 @@ Convenience getter for raw context keys.
 public static function mergeOpt(array $base, array $ctx): array
 ```
 
-Merge options with "context wins" semantics. Null and empty-string values do not override base.
+Merge options with "context wins" semantics.
+
+Null and empty-string values do not override base.
 
 | Param | Type | Description |
 |---|---|---|
@@ -3198,7 +3294,9 @@ Merge options with "context wins" semantics. Null and empty-string values do not
 
 *interface* — `rafalmasiarek\DashboardKitScheduler\TaskMiddlewareInterface` · [source](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/blob/main/src/TaskMiddlewareInterface.php#L14)
 
-Middleware pipeline for task execution. Implementations must call $next() to continue execution.
+Middleware pipeline for task execution.
+
+Implementations must call $next() to continue execution.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
