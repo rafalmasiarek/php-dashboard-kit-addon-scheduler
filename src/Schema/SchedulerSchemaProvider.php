@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace rafalmasiarek\DashboardKitScheduler\Schema;
 
-use rafalmasiarek\AuthKit\Extension\SchemaProviderInterface;
+use AuthKit\Extension\SchemaProviderInterface;
 
 /**
  * Provides the scheduler state table schema to AuthKit's createSchema() mechanism.
