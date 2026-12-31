@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.0.0](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/compare/v1.2.3...v2.0.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** requires rafalmasiarek/dashboard-kit ^7.0 and PHP ^8.3.
+
+### Bug Fixes
+
+* rename includes to footer_includes in README.yml ([#18](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/issues/18)) ([439a2ce](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/commit/439a2ce2dee9ae9a86c81beec0dbb9a467727693))
+* **schema:** import AuthKit SchemaProviderInterface from its actual namespace ([c18f43e](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/commit/c18f43eb4691f04c9fd7c3835bdb5ae41526dc21))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump actions/checkout from 4 to 7 ([dae8786](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/commit/dae8786d99a09eabdc77204548c44e9f7530011e))
+* **deps:** bump actions/checkout from 4 to 7 ([c68993b](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/commit/c68993b7f48be0d4fc3e14b7b056f0c939d66769))
+* **deps:** bump stefanzweifel/git-auto-commit-action from 5 to 7 ([dea4cc1](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/commit/dea4cc15475d1884bf968638673825e05734935f))
+* **deps:** bump stefanzweifel/git-auto-commit-action from 5 to 7 ([ac4f881](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/commit/ac4f881ee86e3a3912cd68108da48be5718c85a2))
+
+
+### Build System
+
+* **deps:** require dashboard-kit 7 and PHP 8.3 ([381e5cd](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/commit/381e5cd0e0fc9903cb3519ea52f12683183b9a18))
+
 ## [1.2.3](https://github.com/rafalmasiarek/php-dashboard-kit-addon-scheduler/compare/v1.2.2...v1.2.3) (2026-11-01)
 
 
